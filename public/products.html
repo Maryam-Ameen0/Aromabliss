@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | AromaBliss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber:#8B4C2A; --amber-light:#C47B4A; --cream-bg:#FAF5EC;
+            --cream-wax:#F5EDD8; --gold:#C8963C; --gold-light:#E8B85A;
+            --wood:#7A5C3C; --wood-dark:#3D2B1A; --petal-rose:#C4747A;
+            --text-dark:#2A1A0E; --text-mid:#5C3D24; --text-light:#9A7B5C;
+            --white:#FFFDF8; --lavender:#9B86BD;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth;}
+        body{background:var(--cream-bg);color:var(--text-dark);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;}
+        body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.4;}
+        h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.5px;}
+
+        /* NAV */
+        nav{background:rgba(250,245,236,0.92);backdrop-filter:blur(16px);padding:1.1rem 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(139,76,42,0.12);}
+        .logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;color:var(--amber);text-decoration:none;letter-spacing:2px;}
+        .logo span{color:var(--gold);font-style:italic;font-weight:300;}
+        .nav-links a{text-decoration:none;color:var(--text-mid);margin-left:30px;font-size:0.78rem;font-weight:500;text-transform:uppercase;letter-spacing:2px;transition:color .3s;position:relative;}
+        .nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--gold);transition:width .3s;}
+        .nav-links a:hover{color:var(--amber);}
+        .nav-links a:hover::after{width:100%;}
+        .nav-links a.active{color:var(--amber);}
+        .nav-right{display:flex;align-items:center;gap:16px;}
+        .cart-btn{background:var(--wood-dark);color:var(--white);border:none;padding:8px 18px;font-family:'Jost',sans-serif;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .3s;position:relative;}
+        .cart-btn:hover{background:var(--amber);}
+        .cart-count{position:absolute;top:-6px;right:-6px;background:var(--petal-rose);color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.65rem;display:flex;align-items:center;justify-content:center;font-weight:600;}
+        .login-link{text-decoration:none;color:var(--amber);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;border-bottom:1px solid rgba(139,76,42,0.3);padding-bottom:2px;}
+
+        /* PAGE HERO */
+        .page-hero{background:linear-gradient(135deg,var(--amber) 0%,var(--wood) 60%,var(--wood-dark) 100%);padding:70px 6% 60px;position:relative;overflow:hidden;}
+        .page-hero::before{content:'';position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(200,150,60,.18) 0%,transparent 70%);right:-80px;top:-120px;pointer-events:none;}
+        .page-hero-eyebrow{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:rgba(232,184,90,.85);font-weight:500;margin-bottom:14px;}
+        .page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.2rem);color:var(--cream-wax);line-height:1.1;font-weight:400;}
+        .page-hero h1 em{font-style:italic;color:var(--gold-light);}
+        .page-hero p{color:rgba(245,237,216,.65);font-size:.95rem;margin-top:12px;max-width:440px;}
+
+        /* FILTER */
+        .filter-bar{display:flex;align-items:center;gap:10px;padding:20px 6%;background:var(--white);border-bottom:1px solid rgba(200,150,60,.1);flex-wrap:wrap;}
+        .filter-label{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-right:6px;}
+        .filter-btn{background:none;border:1px solid rgba(139,76,42,.2);color:var(--text-mid);font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;cursor:pointer;transition:all .3s;border-radius:2px;}
+        .filter-btn:hover,.filter-btn.active{background:var(--amber);color:var(--white);border-color:var(--amber);}
+
+        /* SHOP */
+        .shop-section{padding:60px 6%;background:var(--cream-bg);}
+        .shop-section:nth-child(even){background:var(--white);}
+        .cat-label{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px;}
+        .cat-title{font-size:clamp(1.8rem,3vw,2.6rem);color:var(--text-dark);margin-bottom:8px;}
+        .cat-desc{color:var(--text-light);font-size:.88rem;max-width:500px;margin-bottom:16px;}
+        .cat-divider{width:50px;height:1px;background:var(--gold);opacity:.5;margin-bottom:30px;}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;}
+
+        /* CARD */
+        .card{background:var(--white);border:1px solid rgba(200,150,60,.1);transition:box-shadow .35s,transform .35s;cursor:pointer;}
+        .card:hover{box-shadow:0 20px 50px rgba(61,43,26,.12);transform:translateY(-4px);}
+        .card-img-wrap{position:relative;aspect-ratio:1;overflow:hidden;background:#f0e8d8;}
+        .card-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+        .card:hover .card-img-wrap img{transform:scale(1.06);}
+        .card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,rgba(200,150,60,.1),rgba(139,76,42,.05));}
+        .card-tag{position:absolute;top:14px;left:14px;background:var(--wood-dark);color:var(--cream-wax);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;}
+        .card-wishlist{position:absolute;top:12px;right:12px;background:rgba(255,253,248,.85);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .3s;}
+        .card-wishlist:hover{background:rgba(196,116,122,.15);}
+        .card-body{padding:20px;}
+        .card-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+        .card-scent-dot{width:8px;height:8px;border-radius:50%;background:var(--lavender);}
+        .card-scent-dot.warm{background:#D9935A;}
+        .card-scent-dot.floral{background:var(--petal-rose);}
+        .card-category{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);}
+        .card-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--text-dark);margin-bottom:8px;font-weight:400;}
+        .card-desc{font-size:.82rem;color:var(--text-light);margin-bottom:14px;line-height:1.6;}
+        .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(200,150,60,.1);}
+        .card-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--amber);}
+        .card-price-note{font-size:.7rem;color:var(--text-light);margin-top:2px;}
+        .card-btn{background:none;border:1px solid rgba(139,76,42,.35);color:var(--amber);font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;padding:9px 16px;cursor:pointer;transition:all .3s;}
+        .card-btn:hover{background:var(--amber);color:var(--white);}
+
+        /* LOADING */
+        .loading-msg{text-align:center;padding:60px;color:var(--text-light);font-size:.9rem;letter-spacing:2px;}
+        .empty-msg{text-align:center;padding:40px;color:var(--text-light);font-size:.9rem;}
+
+        /* PRODUCT DETAIL MODAL */
+        .modal-overlay{display:none;position:fixed;inset:0;background:rgba(42,26,14,.7);z-index:2000;align-items:center;justify-content:center;padding:20px;}
+        .modal-overlay.open{display:flex;}
+        .modal{background:var(--white);max-width:800px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;}
+        .modal-img{background:#f0e8d8;aspect-ratio:1;overflow:hidden;}
+        .modal-img img{width:100%;height:100%;object-fit:cover;}
+        .modal-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+        .modal-body{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;}
+        .modal-close{position:absolute;top:14px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-light);z-index:10;width:34px;height:34px;display:flex;align-items:center;justify-content:center;transition:color .3s;}
+        .modal-close:hover{color:var(--amber);}
+        .modal-category{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+        .modal-name{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--text-dark);margin-bottom:12px;font-weight:400;}
+        .modal-price{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--amber);margin-bottom:16px;}
+        .modal-desc{font-size:.88rem;color:var(--text-light);line-height:1.7;margin-bottom:22px;}
+        .modal-tag{display:inline-block;background:var(--wood-dark);color:var(--cream-wax);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;margin-bottom:20px;}
+        .modal-actions{display:flex;flex-direction:column;gap:12px;}
+        .modal-add-btn{background:var(--wood-dark);color:var(--white);border:none;padding:16px;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+        .modal-add-btn:hover{background:var(--amber);}
+        .modal-login-note{font-size:.78rem;color:var(--text-light);text-align:center;padding:12px;background:rgba(200,150,60,.06);border:1px solid rgba(200,150,60,.15);}
+        .modal-login-note a{color:var(--amber);font-weight:500;}
+        .modal-success{display:none;background:rgba(46,125,50,.1);border-left:3px solid #2E7D32;color:#2E7D32;padding:10px 14px;font-size:.82rem;animation:fadeIn .3s;}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+        /* CART SIDEBAR */
+        .cart-sidebar{position:fixed;top:0;right:-400px;width:380px;height:100vh;background:var(--white);z-index:3000;box-shadow:-8px 0 40px rgba(61,43,26,.15);transition:right .4s ease;display:flex;flex-direction:column;}
+        .cart-sidebar.open{right:0;}
+        .cart-header{padding:24px 24px 16px;border-bottom:1px solid rgba(200,150,60,.12);display:flex;justify-content:space-between;align-items:center;}
+        .cart-header h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;}
+        .cart-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-light);}
+        .cart-items{flex:1;overflow-y:auto;padding:16px 24px;}
+        .cart-empty{text-align:center;padding:40px 20px;color:var(--text-light);font-size:.88rem;}
+        .cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(200,150,60,.08);}
+        .cart-item-img{width:60px;height:60px;object-fit:cover;background:#f0e8d8;flex-shrink:0;}
+        .cart-item-img.placeholder{display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+        .cart-item-info{flex:1;}
+        .cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text-dark);margin-bottom:4px;}
+        .cart-item-price{font-size:.82rem;color:var(--amber);}
+        .cart-item-controls{display:flex;align-items:center;gap:10px;margin-top:8px;}
+        .qty-btn{background:none;border:1px solid rgba(139,76,42,.25);width:24px;height:24px;cursor:pointer;font-size:.9rem;color:var(--text-mid);transition:all .2s;}
+        .qty-btn:hover{background:var(--amber);color:#fff;border-color:var(--amber);}
+        .qty-val{font-size:.82rem;min-width:20px;text-align:center;}
+        .remove-btn{background:none;border:none;color:var(--text-light);cursor:pointer;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;margin-left:auto;}
+        .remove-btn:hover{color:var(--petal-rose);}
+        .cart-footer{padding:20px 24px;border-top:1px solid rgba(200,150,60,.12);}
+        .cart-total{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:16px;}
+        .checkout-btn{width:100%;background:var(--wood-dark);color:var(--white);border:none;padding:16px;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .3s;}
+        .checkout-btn:hover{background:var(--amber);}
+
+        /* NEWSLETTER */
+        .newsletter-section{background:var(--wood-dark);padding:70px 6%;}
+        .newsletter-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;margin:0 auto;align-items:center;}
+        .nl-text .section-label{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);font-weight:500;margin-bottom:12px;display:block;}
+        .nl-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3vw,2.8rem);color:var(--cream-wax);margin-bottom:12px;}
+        .nl-text p{color:rgba(245,237,216,.6);font-size:.88rem;}
+        .nl-form p{color:rgba(245,237,216,.5);font-size:.78rem;margin-bottom:14px;}
+        .input-row{display:flex;border:1px solid rgba(200,150,60,.3);}
+        .input-row input{flex:1;background:rgba(255,253,248,.05);border:none;color:var(--cream-wax);padding:14px 18px;font-family:'Jost',sans-serif;font-size:.9rem;outline:none;}
+        .input-row input::placeholder{color:rgba(245,237,216,.35);}
+        .input-row button{background:var(--gold);color:var(--wood-dark);border:none;padding:14px 22px;font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-weight:500;transition:background .3s;}
+        .input-row button:hover{background:var(--gold-light);}
+        #char-count{font-size:.72rem;color:rgba(245,237,216,.5);text-align:right;margin-top:6px;}
+        #welcome-msg{display:none;margin-top:12px;color:var(--gold-light);font-size:.85rem;letter-spacing:1px;}
+
+        /* FOOTER */
+        footer{background:var(--wood-dark);color:rgba(245,237,216,.65);padding:70px 6% 28px;}
+        .footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px;}
+        .footer-brand .logo{font-size:1.8rem;display:block;margin-bottom:16px;}
+        .footer-brand p{font-size:.88rem;line-height:1.8;margin-bottom:20px;}
+        .footer-social{display:flex;gap:10px;}
+        .social-btn{width:34px;height:34px;border:1px solid rgba(200,150,60,.25);border-radius:2px;display:grid;place-items:center;color:rgba(245,237,216,.5);font-size:.7rem;text-decoration:none;transition:all .3s;font-weight:500;}
+        .social-btn:hover{border-color:var(--gold);color:var(--gold);}
+        footer h4{font-family:'Cormorant Garamond',serif;color:var(--cream-wax);font-size:1.15rem;margin-bottom:20px;font-weight:400;}
+        footer a{color:rgba(245,237,216,.55);text-decoration:none;display:block;margin-bottom:10px;font-size:.85rem;transition:color .3s;}
+        footer a:hover{color:var(--gold-light);}
+        footer p{font-size:.85rem;margin-bottom:8px;}
+        .footer-divider{border:none;border-top:1px solid rgba(200,150,60,.1);margin-bottom:24px;}
+        .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+        .copyright{font-size:.75rem;letter-spacing:.5px;}
+        .footer-bottom-links{display:flex;gap:24px;}
+        .footer-bottom-links a{font-size:.72rem;display:inline;margin:0;}
+
+        /* NAV HOVER JS */
+        .nav-links a.js-hovered{color:var(--amber);text-shadow:0 0 12px rgba(200,150,60,.4);}
+
+        @media(max-width:900px){
+            .newsletter-inner{grid-template-columns:1fr;}
+            .footer-top{grid-template-columns:1fr 1fr;}
+            .modal{grid-template-columns:1fr;}
+            .modal-img{display:none;}
+        }
+        @media(max-width:600px){
+            .nav-links{display:none;}
+            .footer-top{grid-template-columns:1fr;}
+            .footer-bottom{flex-direction:column;text-align:center;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="home.html" class="logo">Aroma<span>Bliss</span></a>
+    <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="products.html" class="active">Shop</a>
+        <a href="about.html">Our Story</a>
+        <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+        <a href="login.html" class="login-link" id="nav-login-link">Login</a>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+    <div class="page-hero-eyebrow">Handcrafted Collection</div>
+    <h1>Shop <em>Our Scents</em></h1>
+    <p>Pure botanicals, molten wax, and heirloom glass — a ritual for every sanctuary.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+    <span class="filter-label">Filter by</span>
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All Products</button>
+    <button class="filter-btn" onclick="filterProducts('candle',this)">Candles</button>
+    <button class="filter-btn" onclick="filterProducts('oil',this)">Essential Oils</button>
+</div>
+
+<!-- CANDLES SECTION -->
+<section class="shop-section" id="section-candles">
+    <div class="cat-header">
+        <p class="cat-label">Burn Beautifully</p>
+        <h2 class="cat-title">Scented Candles</h2>
+        <p class="cat-desc">Hand-poured in small batches using 100% natural soy wax.</p>
+        <div class="cat-divider"></div>
+    </div>
+    <div class="grid" id="candles-grid">
+        <div class="loading-msg">Loading candles…</div>
+    </div>
+</section>
+
+<!-- OILS SECTION -->
+<section class="shop-section" id="section-oils">
+    <div class="cat-header">
+        <p class="cat-label">Pure Botanical</p>
+        <h2 class="cat-title">Essential Oils</h2>
+        <p class="cat-desc">Cold-pressed at peak harvest. Undiluted and free from synthetic additives.</p>
+        <div class="cat-divider"></div>
+    </div>
+    <div class="grid" id="oils-grid">
+        <div class="loading-msg">Loading oils…</div>
+    </div>
+</section>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+    <div class="modal" id="modalInner">
+        <button class="modal-close" onclick="document.getElementById('productModal').classList.remove('open')">✕</button>
+        <div class="modal-img">
+            <div id="modalImgContent"></div>
+        </div>
+        <div class="modal-body">
+            <div class="modal-category" id="modalCategory"></div>
+            <h2 class="modal-name" id="modalName"></h2>
+            <div class="modal-price" id="modalPrice"></div>
+            <div id="modalTagWrap"></div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-actions">
+                <div class="modal-success" id="modalSuccess">✓ Added to your cart!</div>
+                <div id="modalActionBtn"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Your cart is empty.</div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+    <div class="newsletter-inner">
+        <div class="nl-text">
+            <span class="section-label">The Aroma Circle</span>
+            <h2>First Light, First Scent</h2>
+            <p>Join our circle and receive 10% off your first order, early access to new launches, and seasonal scent guides delivered to your inbox.</p>
+        </div>
+        <div class="nl-form">
+            <p>No spam. Unsubscribe anytime.</p>
+            <div class="input-row">
+                <input type="email" id="nl-email" placeholder="your@email.com" maxlength="60">
+                <button type="button" id="subscribe-btn">Subscribe</button>
+            </div>
+            <div id="char-count">0 / 60 characters</div>
+            <div id="welcome-msg">✦ Welcome to the Aroma Circle!</div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a href="home.html" class="logo">Aroma<span>Bliss</span></a>
+            <p>Creating peace, comfort, and luxury in every home. Each candle handpoured with intention since 2024.</p>
+            <div class="footer-social">
+                <a href="#" class="social-btn">IG</a>
+                <a href="#" class="social-btn">FB</a>
+                <a href="#" class="social-btn">PT</a>
+            </div>
+        </div>
+        <div>
+            <h4>Navigate</h4>
+            <a href="home.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div>
+            <h4>Products</h4>
+            <a href="#">Soy Candles</a>
+            <a href="#">Essential Oils</a>
+            <a href="#">Gift Sets</a>
+        </div>
+        <div>
+            <h4>Customer Care</h4>
+            <p>aromabliss@email.com</p>
+            <p>Mon – Fri: 9am – 5pm</p>
+        </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+        <p class="copyright">© 2026 AromaBliss. All rights reserved.</p>
+        <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ── SESSION CHECK ─────────────────────────────────────────────
+let isLoggedIn = false;
+fetch('/api/session')
+    .then(r => r.json())
+    .then(d => {
+        isLoggedIn = d.logged_in;
+        if (d.logged_in) {
+            const link = document.getElementById('nav-login-link');
+            link.textContent = d.name + ' / Logout';
+            link.href = '#';
+            link.onclick = async (e) => {
+                e.preventDefault();
+                const fd = new FormData(); fd.append('action','logout');
+                await fetch('/api/auth',{method:'POST',body:fd});
+                location.href='home.html';
+            };
+        }
+    }).catch(() => {});
+
+// ── LOAD PRODUCTS ─────────────────────────────────────────────
+let allProducts = { candles: [], oils: [] };
+
+async function loadProducts() {
+    try {
+        const res  = await fetch('/api/products');
+        const data = await res.json();
+        allProducts = data;
+        renderCandles(data.candles);
+        renderOils(data.oils);
+        updateCartCount();
+    } catch(e) {
+        document.getElementById('candles-grid').innerHTML = '<div class="empty-msg">Could not load products. Is the server running?</div>';
+        document.getElementById('oils-grid').innerHTML = '';
+    }
+}
+
+function cardHTML(p, type) {
+    const dotClass = type === 'oil' ? 'floral' : (p.name.toLowerCase().includes('vanilla') ? 'warm' : '');
+    const catLabel = type === 'candle' ? `Soy Candle · ${p.weight_grams}g` : `Essential Oil · ${p.weight_ml}ml`;
+    const imgContent = p.image
+        ? `<img src="${p.image}" alt="${p.name}" onerror="this.parentElement.innerHTML='<div class=card-img-placeholder>🕯️</div>'">`
+        : `<div class="card-img-placeholder">${type==='candle'?'🕯️':'🌿'}</div>`;
+    const tagHTML = p.tag ? `<span class="card-tag">${p.tag}</span>` : '';
+
+    return `
+    <div class="card" onclick="openModal(${JSON.stringify(p).replace(/"/g,'&quot;')},'${type}')">
+        <div class="card-img-wrap">
+            ${imgContent}
+            ${tagHTML}
+            <button class="card-wishlist" onclick="event.stopPropagation();this.textContent=this.textContent==='♡'?'♥':'♡';this.style.color=this.textContent==='♥'?'var(--petal-rose)':''">♡</button>
+        </div>
+        <div class="card-body">
+            <div class="card-meta">
+                <span class="card-scent-dot ${dotClass}"></span>
+                <span class="card-category">${catLabel}</span>
+            </div>
+            <h3 class="card-name">${p.name}</h3>
+            <p class="card-desc">${p.description || ''}</p>
+            <div class="card-footer">
+                <div>
+                    <div class="card-price">$${parseFloat(p.price).toFixed(2)}</div>
+                    <div class="card-price-note">${type==='candle'?'60-hr burn time':'15ml · Undiluted'}</div>
+                </div>
+                <button class="card-btn" onclick="event.stopPropagation();addToCart(${p.id},'${type}','${p.name}',${p.price},'${p.image||''}',this)">Add to Cart</button>
+            </div>
+        </div>
+    </div>`;
+}
+
+function renderCandles(candles) {
+    const g = document.getElementById('candles-grid');
+    g.innerHTML = candles.length ? candles.map(p => cardHTML(p,'candle')).join('') : '<div class="empty-msg">No candles found.</div>';
+    revealCards();
+}
+function renderOils(oils) {
+    const g = document.getElementById('oils-grid');
+    g.innerHTML = oils.length ? oils.map(p => cardHTML(p,'oil')).join('') : '<div class="empty-msg">No oils found.</div>';
+    revealCards();
+}
+
+// ── FILTER ────────────────────────────────────────────────────
+function filterProducts(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('section-candles').style.display = (type === 'oil')    ? 'none' : 'block';
+    document.getElementById('section-oils').style.display    = (type === 'candle') ? 'none' : 'block';
+}
+
+// ── PRODUCT MODAL ─────────────────────────────────────────────
+let currentModal = null;
+
+function openModal(product, type) {
+    currentModal = { product, type };
+    const catLabel = type === 'candle' ? `Soy Candle · ${product.weight_grams}g` : `Essential Oil · ${product.weight_ml}ml`;
+    document.getElementById('modalCategory').textContent = catLabel;
+    document.getElementById('modalName').textContent     = product.name;
+    document.getElementById('modalPrice').textContent    = '$' + parseFloat(product.price).toFixed(2);
+    document.getElementById('modalDesc').textContent     = product.description || '';
+    document.getElementById('modalTagWrap').innerHTML    = product.tag ? `<span class="modal-tag">${product.tag}</span>` : '';
+
+    const imgWrap = document.getElementById('modalImgContent');
+    imgWrap.innerHTML = product.image
+        ? `<img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.outerHTML='<div class=modal-img-placeholder>${type==='candle'?'🕯️':'🌿'}</div>'">`
+        : `<div class="modal-img-placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,rgba(200,150,60,.1),rgba(139,76,42,.05))">${type==='candle'?'🕯️':'🌿'}</div>`;
+
+    document.getElementById('modalSuccess').style.display = 'none';
+
+    const actionDiv = document.getElementById('modalActionBtn');
+    if (isLoggedIn) {
+        actionDiv.innerHTML = `<button class="modal-add-btn" onclick="addToCartModal()">Add to Cart</button>`;
+    } else {
+        actionDiv.innerHTML = `<div class="modal-login-note">Please <a href="login.html">sign in</a> or <a href="login.html" onclick="sessionStorage.setItem('goToSignup','1')">create an account</a> to add items to your cart.</div>`;
+    }
+
+    document.getElementById('productModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+    if (e.target.id === 'productModal') {
+        document.getElementById('productModal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+}
+
+async function addToCartModal() {
+    if (!currentModal) return;
+    const { product, type } = currentModal;
+    await doAddToCart(product.id, type, product.name, product.price, product.image || '');
+    document.getElementById('modalSuccess').style.display = 'block';
+    setTimeout(() => document.getElementById('modalSuccess').style.display = 'none', 2500);
+}
+
+// ── ADD TO CART ───────────────────────────────────────────────
+async function addToCart(id, type, name, price, image, btn) {
+    if (!isLoggedIn) {
+        window.location.href = 'login.html';
+        return;
+    }
+    const orig = btn.textContent;
+    btn.textContent = '✓ Added!';
+    btn.style.background = 'var(--gold)';
+    btn.style.color      = 'var(--text-dark)';
+    btn.disabled = true;
+    await doAddToCart(id, type, name, price, image);
+    setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        btn.style.color      = '';
+        btn.disabled = false;
+    }, 1800);
+}
+
+async function doAddToCart(id, type, name, price, image) {
+    const fd = new FormData();
+    fd.append('action', 'add');
+    fd.append('type', type);
+    fd.append('id', id);
+    fd.append('qty', 1);
+    try {
+        const res  = await fetch('/api/cart', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('cart-count').textContent = data.count;
+            await renderCart();
+        }
+    } catch(e) {}
+}
+
+// ── CART SIDEBAR ──────────────────────────────────────────────
+function toggleCart() {
+    document.getElementById('cartSidebar').classList.toggle('open');
+    renderCart();
+}
+
+async function renderCart() {
+    try {
+        const res  = await fetch('/api/cart?action=get');
+        const data = await res.json();
+        document.getElementById('cart-count').textContent = data.count;
+        document.getElementById('cartTotal').textContent  = '$' + data.total;
+
+        const container = document.getElementById('cartItems');
+        if (!data.items.length) {
+            container.innerHTML = '<div class="cart-empty">Your cart is empty.</div>';
+            return;
+        }
+        container.innerHTML = data.items.map(item => {
+            const key = item.type + '_' + item.id;
+            const imgHtml = item.image
+                ? `<img class="cart-item-img" src="${item.image}" alt="${item.name}" onerror="this.outerHTML='<div class=cart-item-img placeholder>🕯️</div>'">`
+                : `<div class="cart-item-img placeholder">${item.type==='candle'?'🕯️':'🌿'}</div>`;
+            return `
+            <div class="cart-item" id="ci-${key}">
+                ${imgHtml}
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${item.name}</div>
+                    <div class="cart-item-price">$${parseFloat(item.price).toFixed(2)}</div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" onclick="updateQty('${key}',${item.qty - 1})">−</button>
+                        <span class="qty-val">${item.qty}</span>
+                        <button class="qty-btn" onclick="updateQty('${key}',${item.qty + 1})">+</button>
+                        <button class="remove-btn" onclick="removeItem('${key}')">Remove</button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    } catch(e) {}
+}
+
+async function updateQty(key, qty) {
+    const fd = new FormData();
+    fd.append('action','update'); fd.append('key',key); fd.append('qty',qty);
+    const res  = await fetch('/api/cart',{method:'POST',body:fd});
+    const data = await res.json();
+    document.getElementById('cart-count').textContent = data.count;
+    document.getElementById('cartTotal').textContent  = '$' + data.total;
+    renderCart();
+}
+async function removeItem(key) {
+    const fd = new FormData();
+    fd.append('action','remove'); fd.append('key',key);
+    const res  = await fetch('/api/cart',{method:'POST',body:fd});
+    const data = await res.json();
+    document.getElementById('cart-count').textContent = data.count;
+    renderCart();
+}
+
+async function updateCartCount() {
+    try {
+        const res  = await fetch('/api/cart?action=get');
+        const data = await res.json();
+        document.getElementById('cart-count').textContent = data.count;
+    } catch(e) {}
+}
+
+// ── NEWSLETTER ────────────────────────────────────────────────
+const subscribeBtn = document.getElementById('subscribe-btn');
+const nlEmail      = document.getElementById('nl-email');
+const welcomeMsg   = document.getElementById('welcome-msg');
+const charCount    = document.getElementById('char-count');
+
+subscribeBtn.addEventListener('click', async () => {
+    if (!nlEmail.value.trim()) { alert('Please enter your email.'); return; }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(nlEmail.value.trim())) { alert('Please enter a valid email.'); return; }
+    const fd = new FormData(); fd.append('email', nlEmail.value.trim());
+    const res  = await fetch('/api/newsletter',{method:'POST',body:fd});
+    const data = await res.json();
+    welcomeMsg.textContent  = data.message;
+    welcomeMsg.style.display = 'block';
+    subscribeBtn.textContent = '✓ Subscribed';
+    subscribeBtn.disabled    = true;
+    subscribeBtn.style.background = '#6B5B95';
+});
+
+nlEmail.addEventListener('keyup', () => {
+    const len = nlEmail.value.length;
+    charCount.textContent = `${len} / 60 characters`;
+    charCount.style.color = len > 51 ? 'rgba(196,116,74,.9)' : 'rgba(245,237,216,.5)';
+});
+nlEmail.addEventListener('keydown', e => { if (e.key === 'Enter') subscribeBtn.click(); });
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+function revealCards() {
+    document.querySelectorAll('.card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) {
+            card.style.opacity   = '1';
+            card.style.transform = 'translateY(0)';
+        }
+    });
+}
+document.querySelectorAll('.card').forEach(card => {
+    card.style.opacity = '0'; card.style.transform = 'translateY(30px)';
+    card.style.transition = 'opacity .6s ease, transform .6s ease';
+});
+window.addEventListener('scroll', revealCards);
+
+// ── NAV GLOW ─────────────────────────────────────────────────
+document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('mouseover', () => a.classList.add('js-hovered'));
+    a.addEventListener('mouseout',  () => a.classList.remove('js-hovered'));
+});
+
+loadProducts();
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | AromaBliss Handcrafted Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber:        #8B4C2A;
+            --amber-light:  #C47B4A;
+            --amber-glow:   #D9935A;
+            --cream-wax:    #F5EDD8;
+            --cream-bg:     #FAF5EC;
+            --lavender:     #9B86BD;
+            --gold:          #C8963C;
+            --gold-light:    #E8B85A;
+            --wood:          #7A5C3C;
+            --wood-dark:     #3D2B1A;
+            --text-dark:     #2A1A0E;
+            --text-mid:      #5C3D24;
+            --text-light:    #9A7B5C;
+            --white:         #FFFDF8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NOISE TEXTURE OVERLAY */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+
+        /* NAV */
+        nav {
+            background: rgba(250, 245, 236, 0.92);
+            backdrop-filter: blur(16px);
+            padding: 1.1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 76, 42, 0.12);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--amber);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--gold); font-style: italic; font-weight: 300; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mid);
+            margin-left: 30px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        /* PAGE HERO */
+        .page-hero {
+            background: linear-gradient(135deg, var(--amber) 0%, var(--wood) 60%, var(--wood-dark) 100%);
+            padding: 100px 6% 80px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-hero-eyebrow {
+            font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase;
+            color: var(--gold-light); margin-bottom: 20px;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(3rem, 7vw, 5rem);
+            line-height: 1; margin-bottom: 20px;
+        }
+
+        .page-hero h1 em { font-style: italic; font-weight: 300; color: var(--gold-light); }
+
+        /* INTRO SECTION */
+        .about-intro {
+            max-width: 900px;
+            margin: -40px auto 80px;
+            background: var(--white);
+            padding: 60px;
+            border-radius: 4px;
+            box-shadow: 0 30px 60px rgba(61,43,26,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .about-intro p {
+            font-size: 1.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-mid);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* SPLIT SECTION */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            padding: 80px 10%;
+            align-items: center;
+        }
+
+        .split-image {
+            width: 100%;
+            aspect-ratio: 7/5;
+            background: var(--amber-light);
+            border-radius: 4px;
+            position: relative;
+            background-image: url('background.png'); /* Using your existing background file */
+            background-size: cover;
+            background-position: center;
+        }
+
+        .split-image::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .split-content h2 { font-size: 3rem; color: var(--text-dark); margin-bottom: 25px; }
+        .split-content h2 em { font-style: italic; color: var(--amber); }
+        .split-content p { color: var(--text-light); margin-bottom: 20px; font-size: 1.05rem; }
+
+        /* THE PROCESS / PILLARS */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 80px 6%;
+            background: var(--white);
+            margin-top: 50px;
+        }
+
+        .pillar-card { text-align: center; padding: 40px 20px; }
+        .pillar-card span { font-size: 2.5rem; color: var(--gold); display: block; margin-bottom: 15px; }
+        .pillar-card h4 { font-size: 1.3rem; color: var(--text-dark); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .pillar-card p { font-size: 0.9rem; color: var(--text-light); }
+
+       /* FOUNDER QUOTE - Updated to Lighter Shade */
+        .quote-section {
+            /* Changed to a soft lavender-cream gradient for a lighter feel */
+            background: linear-gradient(135deg, var(--lavender-mist) 0%, var(--white) 100%);
+            color: var(--text-dark); /* Darker text for readability on light BG */
+            padding: 120px 6%;
+            text-align: center;
+            position: relative;
+            /* Added a subtle top/bottom border for definition */
+            border-top: 1px solid rgba(139, 76, 42, 0.08);
+            border-bottom: 1px solid rgba(139, 76, 42, 0.08);
+        }
+
+        /* Decorative Large Quote Mark */
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            color: var(--gold);
+            opacity: 0.15;
+            line-height: 1;
+        }
+
+        .quote-section blockquote {
+            max-width: 850px;
+            margin: 0 auto;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            line-height: 1.5;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-section cite {
+            display: block;
+            margin-top: 40px;
+            font-family: 'Jost', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            color: var(--amber); /* Swapped gold for amber to pop against light BG */
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        /* FOOTER */
+        footer { background: var(--wood-dark); color: rgba(245, 237, 216, 0.65); padding: 70px 6% 28px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-top { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+        .footer-brand .logo { font-size: 1.8rem; display: block; margin-bottom: 16px; }
+        .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+        .social-btn { width: 34px; height: 34px; border: 1px solid rgba(200, 150, 60, 0.25); display: grid; place-items: center; color: rgba(245, 237, 216, 0.5); text-decoration: none; font-size: 0.7rem; }
+        footer h4 { color: var(--cream-wax); margin-bottom: 20px; }
+        footer a { color: rgba(245, 237, 216, 0.55); text-decoration: none; display: block; margin-bottom: 10px; font-size: 0.85rem; }
+        .footer-divider { border: none; border-top: 1px solid rgba(200, 150, 60, 0.1); margin-bottom: 24px; }
+        .footer-bottom { display: flex; justify-content: space-between; font-size: 0.75rem; }
+
+        /* ── DARK MODE ── */
+        body.dark-mode {
+            --cream-bg:     #1A1209;
+            --cream-wax:    #2A1F10;
+            --white:        #221710;
+            --text-dark:    #F5EDD8;
+            --text-mid:     #D4B896;
+            --text-light:   #A88B6E;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+        }
+        body.dark-mode nav {
+            background: rgba(26, 18, 9, 0.95);
+        }
+        body.dark-mode .about-intro {
+            background: #2A1F10;
+        }
+        body.dark-mode .pillars-grid {
+            background: #1E140A;
+        }
+        body.dark-mode .pillar-card {
+            background: #2A1F10;
+        }
+        body.dark-mode .quote-section {
+            background: linear-gradient(135deg, #1E140A 0%, #1A1209 100%);
+            border-color: rgba(200, 150, 60, 0.1);
+        }
+        body.dark-mode .page-hero {
+            background: linear-gradient(135deg, #5C2E10 0%, #3D2B1A 60%, #211608 100%);
+        }
+
+        /* ── THEME TOGGLE BTN ── */
+        #theme-toggle {
+            background: transparent;
+            border: 1px solid rgba(139, 76, 42, 0.4);
+            color: var(--amber);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 7px 16px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 20px;
+        }
+        #theme-toggle:hover {
+            background: var(--amber);
+            color: var(--white);
+        }
+
+        /* ── HOVER GLOW on nav links (JS-enhanced) ── */
+        .nav-links a.js-hovered {
+            color: var(--amber);
+            text-shadow: 0 0 12px rgba(200, 150, 60, 0.4);
+        }
+
+        /* ── PILLAR CARD HOVER ANIMATION ── */
+        .pillar-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 4px;
+        }
+        .pillar-card.js-hovered {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(61, 43, 26, 0.12);
+        }
+
+        @media (max-width: 900px) {
+            .split-section { grid-template-columns: 1fr; gap: 40px; }
+            .pillars-grid { grid-template-columns: 1fr 1fr; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+            .about-intro { padding: 40px 20px; margin: -20px 5% 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="home.html" class="logo">Aroma<span>Bliss</span></a>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;"><a href="login.html" id="nav-login-link" style="text-decoration:none;color:var(--amber);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;border-bottom:1px solid rgba(139,76,42,0.3);padding-bottom:2px;">Login</a></div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <header class="page-hero">
+        <p class="page-hero-eyebrow">The Heart of the Craft</p>
+        <h1>Scent with <em>Soul</em></h1>
+    </header>
+
+    <!-- INTRO -->
+    <section class="about-intro">
+        <p>"We believe that a candle is more than a scent; it is a ritual. It is the quiet signal to the brain that the day is done, and peace has begun."</p>
+    </section>
+
+    <!-- THE STORY -->
+    <section class="split-section">
+        <div class="split-image"></div>
+        <div class="split-content">
+            <h2>Born in <em>Ceremony</em></h2>
+            <p>AromaBliss began in 2024 with a simple mission: to replace synthetic house fragrances with pure, botanical intentions. Our founder wanted to capture the essence of a morning garden and the warmth of a hearth without the harsh chemicals of mass production.</p>
+            <p>Every fragrance we develop is tested for months to ensure it doesn't just smell good—it feels good. From the crackle of the wick to the depth of the cold-pressed oils, every detail is a labor of love.</p>
+        </div>
+    </section>
+
+    <!-- PILLARS -->
+    <section class="pillars-grid">
+        <div class="pillar-card">
+            <span>🌿</span>
+            <h4>Ethically Sourced</h4>
+            <p>We partner with sustainable soy farms that prioritize soil health and biodiversity.</p>
+        </div>
+        <div class="pillar-card">
+            <span>✨</span>
+            <h4>Small Batches</h4>
+            <p>Poured 12 at a time in our Lahore studio to ensure perfect fragrance distribution.</p>
+        </div>
+        <div class="pillar-card">
+            <span>🔥</span>
+            <h4>60-Hour Burn</h4>
+            <p>Our unique wax-to-oil ratio ensures a slow, clean, and even burn every time.</p>
+        </div>
+        <div class="pillar-card">
+            <span>♻️</span>
+            <h4>Zero Waste</h4>
+            <p>Our amber glass is designed to be kept, refilled, and cherished for years.</p>
+        </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-section">
+        <blockquote="quote">
+            "Light is the most beautiful thing in the world, but it is the shadow and the scent that make it a home."
+        </blockquote>
+        <cite>— The AromaBliss Artisan Team</cite>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#" class="logo">Aroma<span>Bliss</span></a>
+                <p>Creating peace, comfort, and luxury in every home. Each candle handpoured with intention since 2024.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn">IG</a>
+                    <a href="#" class="social-btn">FB</a>
+                    <a href="#" class="social-btn">PT</a>
+                </div>
+            </div>
+            <div>
+                <h4>Navigate</h4>
+                <a href="home.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="about.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h4>Products</h4>
+                <a href="#">Soy Candles</a>
+                <a href="#">Essential Oils</a>
+                <a href="#">Gift Sets</a>
+            </div>
+            <div>
+                <h4>Customer Care</h4>
+                <p>aromabliss@email.com</p>
+                <p>Mon – Fri: 9am – 5pm</p>
+            </div>
+        </div>
+        <hr class="footer-divider">
+        <div class="footer-bottom">
+            <p class="copyright">&copy; 2026 AromaBliss. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    fetch('/api/session').then(r=>r.json()).then(d=>{
+        if(d.logged_in){
+            const link=document.getElementById('nav-login-link');
+            if(link){
+                link.textContent=d.name+' / Logout'; link.href='#';
+                link.onclick=async e=>{e.preventDefault();const fd=new FormData();fd.append('action','logout');await fetch('/api/auth',{method:'POST',body:fd});location.reload()();};
+            }
+        }
+    }).catch(()=>{});
+    </script>
+</body>
+</html>

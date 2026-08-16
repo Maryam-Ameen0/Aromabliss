@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | AromaBliss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amber:        #8B4C2A;
+            --amber-light:  #C47B4A;
+            --cream-bg:     #FAF5EC;
+            --gold:          #C8963C;
+            --wood-dark:     #3D2B1A;
+            --text-dark:     #2A1A0E;
+            --text-light:    #9A7B5C;
+            --white:         #FFFDF8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            font-family: 'Jost', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 10;
+        }
+        .login-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            width: 100%;
+            height: 100vh;
+            background: var(--white);
+        }
+        .login-visual {
+            background: linear-gradient(rgba(61,43,26,0.2), rgba(61,43,26,0.4)), url('background.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px;
+            color: var(--white);
+        }
+        .login-visual h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .login-form-wrap {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 12%;
+            position: relative;
+            overflow-y: auto;
+        }
+        .back-home {
+            position: absolute;
+            top: 40px; left: 12%;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .back-home:hover { color: var(--amber); }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--amber);
+            text-decoration: none;
+            margin-bottom: 40px;
+            display: inline-block;
+            transition: letter-spacing 0.3s;
+        }
+        .logo:hover { letter-spacing: 4px; }
+        .logo span { color: var(--gold); font-style: italic; font-weight: 300; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; margin-bottom: 10px; font-weight: 400; }
+        .subtitle { color: var(--text-light); margin-bottom: 30px; font-size: 0.95rem; }
+        .msg-box {
+            display: none;
+            padding: 10px 16px;
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+            border-radius: 3px;
+            animation: fadeSlideIn 0.3s ease;
+        }
+        .msg-box.success { background: rgba(46,125,50,0.1); border-left: 3px solid #2E7D32; color: #2E7D32; }
+        .msg-box.error   { background: rgba(192,57,43,0.1);  border-left: 3px solid #C0392B; color: #C0392B; }
+        @keyframes fadeSlideIn {
+            from { opacity:0; transform:translateY(-6px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        .form-group { margin-bottom: 20px; position: relative; }
+        label { display: block; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dark); margin-bottom: 5px; font-weight: 500; }
+        input {
+            width: 100%; padding: 12px 0;
+            border: none;
+            border-bottom: 1px solid rgba(139,76,42,0.2);
+            background: transparent;
+            font-family: 'Jost', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            color: var(--text-dark);
+            transition: border-color 0.3s;
+        }
+        input:focus { border-bottom-color: var(--amber); }
+        .focus-bar { height:1px; background:var(--amber); width:0; transition:width 0.4s ease; margin-top:-1px; }
+        input:focus + .focus-bar { width:100%; }
+        .error-msg { display:none; font-size:0.72rem; color:#C0392B; letter-spacing:1px; margin-top:4px; }
+        .password-wrap { position: relative; }
+        .password-wrap input { padding-right: 40px; }
+        .toggle-pw {
+            position: absolute; right:0; bottom:12px;
+            background:none; border:none; cursor:pointer;
+            font-size:0.75rem; color:var(--text-light);
+            letter-spacing:1px; text-transform:uppercase;
+            font-family:'Jost',sans-serif; transition:color 0.3s;
+        }
+        .toggle-pw:hover { color:var(--amber); }
+        .btn-auth {
+            width:100%; padding:18px;
+            background: var(--wood-dark);
+            color: var(--white);
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.35s, letter-spacing 0.3s;
+            font-family: 'Jost', sans-serif;
+        }
+        .btn-auth:hover { background: var(--amber); letter-spacing: 5px; }
+        .btn-auth:disabled { opacity: 0.6; cursor: not-allowed; letter-spacing: 3px; }
+        .toggle-auth { margin-top: 25px; text-align: center; font-size: 0.85rem; color: var(--text-light); }
+        .toggle-auth span { color: var(--amber); cursor: pointer; font-weight: 500; text-decoration: underline; }
+        #signup-form { display: none; }
+        @media (max-width: 900px) {
+            .login-container { grid-template-columns: 1fr; }
+            .login-visual { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-visual">
+        <p>The Art of Living</p>
+        <h2 id="visual-text">Your sanctuary<br>awaits.</h2>
+    </div>
+
+    <div class="login-form-wrap">
+        <a href="home.html" class="back-home">← Back to Home</a>
+        <a href="home.html" class="logo">Aroma<span>Bliss</span></a>
+
+        <!-- LOGIN FORM -->
+        <div id="login-form">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Enter your details to access your collection.</p>
+            <div class="msg-box" id="loginMsg"></div>
+
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" placeholder="name@email.com">
+                <div class="focus-bar"></div>
+                <span class="error-msg" id="loginEmailErr">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="loginPassword" placeholder="••••••••">
+                    <button type="button" class="toggle-pw" onclick="togglePw('loginPassword',this)">Show</button>
+                </div>
+                <div class="focus-bar"></div>
+                <span class="error-msg" id="loginPassErr">Please enter your password.</span>
+            </div>
+            <button class="btn-auth" id="loginBtn" onclick="handleLogin()">Sign In</button>
+            <p class="toggle-auth">Don't have an account? <span onclick="switchForm('signup')">Create one</span></p>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signup-form">
+            <h1>Create Account</h1>
+            <p class="subtitle">Join AromaBliss for exclusive botanical rewards.</p>
+            <div class="msg-box" id="signupMsg"></div>
+
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="Sarah Ahmed" maxlength="50">
+                <div class="focus-bar"></div>
+                <span class="error-msg" id="signupNameErr">Please enter your full name.</span>
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email Address</label>
+                <input type="email" id="signupEmail" placeholder="name@email.com">
+                <div class="focus-bar"></div>
+                <span class="error-msg" id="signupEmailErr">Please enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Create Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="signupPassword" placeholder="At least 6 characters" maxlength="40">
+                    <button type="button" class="toggle-pw" onclick="togglePw('signupPassword',this)">Show</button>
+                </div>
+                <div class="focus-bar"></div>
+                <span class="error-msg" id="signupPassErr">Password must be at least 6 characters.</span>
+            </div>
+            <button class="btn-auth" id="signupBtn" onclick="handleSignup()">Create Account</button>
+            <p class="toggle-auth">Already a member? <span onclick="switchForm('login')">Sign In</span></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchForm(to) {
+        document.getElementById('login-form').style.display  = to === 'login'  ? 'block' : 'none';
+        document.getElementById('signup-form').style.display = to === 'signup' ? 'block' : 'none';
+        document.getElementById('visual-text').innerHTML =
+            to === 'login' ? 'Your sanctuary<br>awaits.' : 'Crafted for<br>Tranquility.';
+        document.querySelectorAll('.error-msg,.msg-box').forEach(e => e.style.display = 'none');
+    }
+
+    function togglePw(id, btn) {
+        const inp = document.getElementById(id);
+        if (inp.type === 'password') { inp.type = 'text';     btn.textContent = 'Hide'; }
+        else                         { inp.type = 'password'; btn.textContent = 'Show'; }
+    }
+
+    function showMsg(id, text, type) {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = 'msg-box ' + type;
+        el.style.display = 'block';
+    }
+
+    async function handleLogin() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass  = document.getElementById('loginPassword').value;
+        let valid   = true;
+
+        document.getElementById('loginEmailErr').style.display = 'none';
+        document.getElementById('loginPassErr').style.display  = 'none';
+
+        if (!email || !email.includes('@')) {
+            document.getElementById('loginEmailErr').style.display = 'block'; valid = false;
+        }
+        if (!pass) {
+            document.getElementById('loginPassErr').style.display = 'block'; valid = false;
+        }
+        if (!valid) return;
+
+        const btn = document.getElementById('loginBtn');
+        btn.disabled = true; btn.textContent = 'Signing in…';
+
+        const fd = new FormData();
+        fd.append('action', 'login');
+        fd.append('email',  email);
+        fd.append('password', pass);
+
+        try {
+            const res  = await fetch('/api/auth', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (data.success) {
+                showMsg('loginMsg', data.message, 'success');
+                setTimeout(() => window.location.href = data.redirect, 900);
+            } else {
+                showMsg('loginMsg', data.message, 'error');
+                btn.disabled = false; btn.textContent = 'Sign In';
+            }
+        } catch(e) {
+            showMsg('loginMsg', 'Connection error. Is the server running?', 'error');
+            btn.disabled = false; btn.textContent = 'Sign In';
+        }
+    }
+
+    async function handleSignup() {
+        const name  = document.getElementById('signupName').value.trim();
+        const email = document.getElementById('signupEmail').value.trim();
+        const pass  = document.getElementById('signupPassword').value;
+        let valid   = true;
+
+        document.getElementById('signupNameErr').style.display  = 'none';
+        document.getElementById('signupEmailErr').style.display = 'none';
+        document.getElementById('signupPassErr').style.display  = 'none';
+
+        if (!name)                          { document.getElementById('signupNameErr').style.display  = 'block'; valid = false; }
+        if (!email || !email.includes('@')) { document.getElementById('signupEmailErr').style.display = 'block'; valid = false; }
+        if (pass.length < 6)                { document.getElementById('signupPassErr').style.display  = 'block'; valid = false; }
+        if (!valid) return;
+
+        const btn = document.getElementById('signupBtn');
+        btn.disabled = true; btn.textContent = 'Creating account…';
+
+        const fd = new FormData();
+        fd.append('action',   'signup');
+        fd.append('name',     name);
+        fd.append('email',    email);
+        fd.append('password', pass);
+
+        try {
+            const res  = await fetch('/api/auth', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (data.success) {
+                showMsg('signupMsg', data.message, 'success');
+                setTimeout(() => window.location.href = 'products.html', 1000);
+            } else {
+                showMsg('signupMsg', data.message, 'error');
+                btn.disabled = false; btn.textContent = 'Create Account';
+            }
+        } catch(e) {
+            showMsg('signupMsg', 'Connection error. Is the server running?', 'error');
+            btn.disabled = false; btn.textContent = 'Create Account';
+        }
+    }
+
+    // Enter key support
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        if (document.getElementById('login-form').style.display !== 'none') handleLogin();
+        else handleSignup();
+    });
+</script>
+</body>
+</html>
